@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OUTRUN — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --magenta-50:#FFE5F3;--magenta-300:#FF5CB8;--magenta-400:#FF2E97;--magenta-500:#F50D7A;--magenta-950:#33041C;
+    --cyan-300:#36E8FF;--cyan-400:#06D9F5;--cyan-500:#00B8D4;--cyan-950:#042B33;
+    --violet-300:#AF6BFF;--violet-400:#9A42FF;--violet-500:#8420F5;--violet-950:#210840;
+    --sunset-300:#FF8D4D;--sunset-400:#FF6B24;--sunset-500:#F5500A;
+    --ink-0:#FFFFFF;--ink-50:#F2EFF8;--ink-100:#DDD7EC;--ink-200:#BDB3D6;--ink-300:#9387B8;
+    --ink-400:#6B5C94;--ink-500:#4A3A73;--ink-600:#322258;--ink-700:#221145;--ink-800:#160A33;--ink-900:#0D0221;--ink-950:#07010F;
+    --success:#2BFF88;--warning:#FFD60A;--danger:#FF3B5C;
+    --bg:var(--ink-900);--surface:var(--ink-800);--subtle:var(--ink-700);
+    --fg:var(--ink-50);--muted:var(--ink-300);--faint:var(--ink-400);
+    --line:var(--ink-600);--line-strong:var(--ink-500);
+    --brand:var(--magenta-400);--accent:var(--cyan-400);--highlight:var(--violet-400);
+    --font-display:"Orbitron","Arial Black",sans-serif;
+    --font-body:"Rajdhani",system-ui,sans-serif;
+    --font-mono:"Share Tech Mono",ui-monospace,monospace;
+    --glow-brand:0 0 1.5rem rgba(255,46,151,.6);
+    --glow-accent:0 0 1.5rem rgba(6,217,245,.6);
+    --glow-violet:0 0 1.5rem rgba(154,66,255,.6);
+  }
+  [data-theme="light"]{
+    --bg:var(--ink-50);--surface:var(--ink-0);--subtle:var(--ink-100);
+    --fg:var(--ink-900);--muted:var(--ink-500);--faint:var(--ink-400);
+    --line:var(--ink-200);--line-strong:var(--ink-300);
+    --brand:var(--magenta-500);--accent:var(--cyan-500);--highlight:var(--violet-500);
+    --glow-brand:0 0 .8rem rgba(245,13,122,.3);
+    --glow-accent:0 0 .8rem rgba(0,184,212,.3);
+    --glow-violet:0 0 .8rem rgba(132,32,245,.3);
+  }
+  [data-theme="light"] body::after{background:repeating-linear-gradient(0deg,rgba(74,58,115,.06) 0px,rgba(74,58,115,.06) 1px,transparent 1px,transparent 3px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* scanlines globales */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,rgba(7,1,15,.18) 0px,rgba(7,1,15,.18) 1px,transparent 1px,transparent 3px);mix-blend-mode:multiply}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border-bottom:2px solid var(--magenta-500)}
+  .sky{position:absolute;inset:0;background:linear-gradient(180deg,#1B0838 0%,#3A126D 38%,#7D0B41 72%,#160A33 100%)}
+  .sun{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);width:340px;height:340px;border-radius:50%;background:linear-gradient(180deg,#FFD60A 0%,#FF6B24 45%,#FF2E97 100%);filter:drop-shadow(0 0 60px rgba(255,46,151,.7))}
+  .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:repeating-linear-gradient(180deg,transparent 0px,transparent 8px,#160A33 8px,#160A33 16px)}
+  .grid-floor{position:absolute;left:-25%;right:-25%;bottom:0;height:42%;background-image:linear-gradient(rgba(6,217,245,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(6,217,245,.4) 2px,transparent 2px);background-size:60px 60px;transform:perspective(380px) rotateX(70deg);transform-origin:bottom;mask-image:linear-gradient(180deg,transparent 0%,#000 40%)}
+  .hero-content{position:relative;z-index:2;text-align:center}
+  .kicker{font-family:var(--font-mono);font-size:.85rem;letter-spacing:.3em;color:var(--cyan-300);text-transform:uppercase;margin-bottom:24px;text-shadow:var(--glow-accent)}
+  h1.logo{font-family:var(--font-display);font-weight:900;font-size:clamp(3.5rem,15vw,9rem);letter-spacing:.04em;line-height:1;color:#fff;text-shadow:0 0 8px #fff,0 0 24px var(--magenta-400),0 0 48px var(--magenta-500),0 4px 0 var(--violet-600)}
+  .tagline{font-family:var(--font-body);font-weight:600;font-size:clamp(1rem,3vw,1.5rem);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-300);margin-top:20px;text-shadow:var(--glow-accent)}
+  .chip-strip{display:flex;gap:8px;justify-content:center;margin-top:40px}
+  .chip-strip span{width:48px;height:14px;border-radius:2px}
+  .ver{position:absolute;top:24px;right:24px;font-family:var(--font-mono);font-size:.75rem;color:var(--magenta-300);border:1px solid var(--magenta-500);padding:4px 10px;letter-spacing:.1em;z-index:3}
+  .toggle{position:absolute;top:24px;left:24px;z-index:3;font-family:var(--font-mono);font-size:.75rem;background:transparent;color:var(--cyan-300);border:1px solid var(--cyan-500);padding:6px 12px;cursor:pointer;letter-spacing:.1em}
+  .toggle:hover{background:var(--cyan-950)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .sec-head .num{font-family:var(--font-mono);font-size:.85rem;color:var(--magenta-400);text-shadow:var(--glow-brand)}
+  h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.04em;text-transform:uppercase}
+  .note{color:var(--muted);max-width:56ch;margin:16px 0 40px;font-size:1.05rem}
+
+  /* color ramps */
+  .ramp{margin-bottom:24px}
+  .ramp-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .ramp-label b{font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase}
+  .ramp-label small{font-family:var(--font-mono);font-size:.7rem;color:var(--faint)}
+  .ramp-row{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+  .chip{aspect-ratio:1;border-radius:2px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;font-family:var(--font-mono);font-size:.55rem}
+  @media(max-width:680px){.ramp-row{grid-template-columns:repeat(6,1fr)}.chip{font-size:0}}
+  .grad-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+  .grad{height:90px;border-radius:6px;display:flex;align-items:flex-end;padding:10px;font-family:var(--font-mono);font-size:.7rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);border:1px solid var(--line)}
+
+  /* type */
+  .families{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:36px}
+  .fam{border:1px solid var(--line);border-radius:6px;padding:24px;background:var(--surface)}
+  .fam .big{font-size:2.6rem;line-height:1;margin-bottom:14px;color:var(--fg)}
+  .fam .role{font-family:var(--font-mono);font-size:.7rem;color:var(--cyan-300);letter-spacing:.15em;text-transform:uppercase}
+  .fam .name{font-family:var(--font-display);font-size:1.1rem;margin-top:6px;letter-spacing:.04em}
+  .type-row{display:flex;align-items:baseline;gap:20px;padding:16px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .type-row:first-of-type{border-top:none}
+  .type-meta{font-family:var(--font-mono);font-size:.7rem;color:var(--faint);width:110px;flex-shrink:0;letter-spacing:.05em}
+
+  /* components */
+  .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;position:relative}
+  .card::before{content:"";position:absolute;inset:0;border-radius:8px;padding:1px;background:linear-gradient(135deg,var(--magenta-400),var(--cyan-400));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.25;pointer-events:none}
+  .card h3{font-family:var(--font-display);font-weight:600;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+  .btn{font-family:var(--font-display);font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:3px;padding:12px 20px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand);color:var(--ink-950);box-shadow:var(--glow-brand)}
+  .btn-primary:hover{background:var(--magenta-300)}
+  .btn-accent{background:transparent;color:var(--cyan-300);border:1px solid var(--cyan-400);box-shadow:var(--glow-accent)}
+  .btn-accent:hover{background:var(--cyan-950)}
+  .btn-ghost{background:transparent;color:var(--violet-300);border:1px solid var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--violet-400);color:var(--violet-400)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .badge{font-family:var(--font-mono);font-size:.7rem;padding:4px 12px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase}
+  .b-brand{background:var(--magenta-950);color:var(--magenta-300);border:1px solid var(--magenta-500)}
+  .b-accent{background:var(--cyan-950);color:var(--cyan-300);border:1px solid var(--cyan-500)}
+  .b-violet{background:var(--violet-950);color:var(--violet-300);border:1px solid var(--violet-500)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-300);margin-bottom:6px}
+  .field input{width:100%;font-family:var(--font-body);font-weight:500;font-size:1rem;padding:11px 12px;background:var(--ink-900);border:1px solid var(--line-strong);border-radius:3px;color:var(--fg)}
+  .field input:focus{outline:none;border-color:var(--cyan-400);box-shadow:var(--glow-accent)}
+  .alert{display:flex;gap:12px;padding:14px 16px;border-radius:4px;font-size:.95rem;align-items:flex-start;border:1px solid}
+  .alert-ok{background:rgba(43,255,136,.08);border-color:var(--success);color:var(--success)}
+  .alert b{display:block;font-family:var(--font-display);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+
+  /* scale */
+  .scale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:14px;align-items:end;margin-bottom:40px}
+  .sp{text-align:center}
+  .sp .bar{background:linear-gradient(180deg,var(--cyan-400),var(--magenta-400));border-radius:2px 2px 0 0;margin:0 auto 8px;box-shadow:var(--glow-accent)}
+  .sp code{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);display:block}
+  .radii{display:flex;gap:16px;flex-wrap:wrap}
+  .rb{width:80px;height:80px;background:var(--violet-500);border:1px solid var(--violet-300);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:.6rem;color:#fff}
+
+  footer{padding:48px 0 80px;font-family:var(--font-mono);font-size:.75rem;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="sky"></div>
+  <div class="grid-floor"></div>
+  <div class="sun"></div>
+  <span class="ver">DESIGN SYSTEM v1.0.0</span>
+  <button class="toggle" id="toggle">◐ LIGHT MODE</button>
+  <div class="hero-content wrap">
+    <p class="kicker">// retro · synthwave · arcade</p>
+    <h1 class="logo">OUTRUN</h1>
+    <p class="tagline">Neón sobre la noche violeta</p>
+    <div class="chip-strip" aria-hidden="true">
+      <span style="background:var(--magenta-400);box-shadow:var(--glow-brand)"></span>
+      <span style="background:var(--cyan-400);box-shadow:var(--glow-accent)"></span>
+      <span style="background:var(--violet-400);box-shadow:var(--glow-violet)"></span>
+      <span style="background:var(--sunset-400)"></span>
+    </div>
+  </div>
+</div>
+
+<section id="color">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>Color</h2></div>
+    <p class="note">Cuatro neones — magenta, cian, violeta, atardecer — y una escala de neutros con tinte violáceo para la noche. Los semánticos mapean cada uso; el modo claro reasigna solo esa capa.</p>
+    <div class="ramp"><div class="ramp-label"><b>Magenta</b><small>marca</small></div><div class="ramp-row" id="r-magenta"></div></div>
+    <div class="ramp"><div class="ramp-label"><b>Cyan</b><small>acento</small></div><div class="ramp-row" id="r-cyan"></div></div>
+    <div class="ramp"><div class="ramp-label"><b>Violet</b><small>realce</small></div><div class="ramp-row" id="r-violet"></div></div>
+    <div class="ramp"><div class="ramp-label"><b>Sunset</b><small>secundario</small></div><div class="ramp-row" id="r-sunset"></div></div>
+    <div class="ramp"><div class="ramp-label"><b>Ink</b><small>neutros</small></div><div class="ramp-row" id="r-ink"></div></div>
+    <div class="grad-row">
+      <div class="grad" style="background:linear-gradient(180deg,#FF2E97,#FF6B24 50%,#FFD60A)">sunset</div>
+      <div class="grad" style="background:linear-gradient(180deg,#9A42FF,#FF2E97 60%,#FF6B24)">horizon</div>
+      <div class="grad" style="background:linear-gradient(135deg,#06D9F5,#9A42FF 50%,#FF2E97)">vapor</div>
+    </div>
+  </div>
+</section>
+
+<section id="type">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Tipografía</h2></div>
+    <p class="note">Orbitron para titulares con aire sci-fi; Rajdhani condensada para texto e interfaz; Share Tech Mono para HUD y datos.</p>
+    <div class="families">
+      <div class="fam"><div class="big" style="font-family:var(--font-display)">Aa</div><div class="role">Display</div><div class="name">Orbitron</div></div>
+      <div class="fam"><div class="big" style="font-family:var(--font-body)">Aa</div><div class="role">Body</div><div class="name">Rajdhani</div></div>
+      <div class="fam"><div class="big" style="font-family:var(--font-mono)">Aa</div><div class="role">Mono</div><div class="name">Share Tech Mono</div></div>
+    </div>
+    <div class="type-row"><span class="type-meta">7xl · 900</span><span style="font-family:var(--font-display);font-weight:900;font-size:3.4rem;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px var(--magenta-400)">NIGHT DRIVE</span></div>
+    <div class="type-row"><span class="type-meta">4xl · 600</span><span style="font-family:var(--font-display);font-weight:600;font-size:2rem;letter-spacing:.04em;text-transform:uppercase">Carretera infinita</span></div>
+    <div class="type-row"><span class="type-meta">xl · body</span><span style="font-family:var(--font-body);font-weight:500;font-size:1.2rem;color:var(--muted);max-width:50ch">Rajdhani sostiene el cuerpo: condensada, técnica y muy legible incluso en párrafos largos sobre fondo oscuro.</span></div>
+    <div class="type-row"><span class="type-meta">mono</span><span style="font-family:var(--font-mono);font-size:1rem;color:var(--cyan-300)">SYS://load tokens.json ✓</span></div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Componentes</h2></div>
+    <p class="note">Construidos solo con tokens. El brillo neón vive en los <code>shadow.glow-*</code>; cambia el token y cambia todo.</p>
+    <div class="demo">
+      <div class="card">
+        <h3>Botones</h3>
+        <p>Tres jerarquías de acción.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary">Insert coin</button>
+          <button class="btn btn-accent">Start</button>
+          <button class="btn btn-ghost">Salir</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Etiquetas</h3>
+        <p>Estado y categoría.</p>
+        <div class="btn-row">
+          <span class="badge b-brand">Online</span>
+          <span class="badge b-accent">Nuevo</span>
+          <span class="badge b-violet">Hi-score</span>
+        </div>
+        <div class="alert alert-ok" style="margin-top:18px"><span>▮</span><span><b>Sincronizado</b>Tokens cargados sin errores.</span></div>
+      </div>
+      <div class="card">
+        <h3>Formulario</h3>
+        <p>Campos con foco de neón.</p>
+        <div class="field"><label>Piloto</label><input type="text" value="MAX" /></div>
+        <div class="field"><label>Frecuencia</label><input type="text" placeholder="88.5 FM" /></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center">Arrancar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scale">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Espaciado y radios</h2></div>
+    <p class="note">Escala base 4px. Radios contenidos: el synthwave tira a lo anguloso.</p>
+    <div class="scale-grid" id="space-grid"></div>
+    <div class="radii">
+      <div class="rb" style="border-radius:.125rem">sm</div>
+      <div class="rb" style="border-radius:.25rem">md</div>
+      <div class="rb" style="border-radius:.5rem">lg</div>
+      <div class="rb" style="border-radius:.75rem">xl</div>
+      <div class="rb" style="border-radius:999px">full</div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px"><span>OUTRUN DESIGN SYSTEM · MIT</span><span>tokens.json → DTCG · CSS · JS</span></div></footer>
+
+<script>
+  const scales={
+    magenta:["50","100","200","300","400","500","600","700","800","900","950"],
+    cyan:["50","100","200","300","400","500","600","700","800","900","950"],
+    violet:["50","100","200","300","400","500","600","700","800","900","950"],
+    sunset:["50","100","200","300","400","500","600","700","800","900","950"],
+    ink:["0","50","100","200","300","400","500","600","700","800","900"]
+  };
+  for(const [name,steps] of Object.entries(scales)){
+    const row=document.getElementById("r-"+name);
+    steps.forEach(s=>{
+      const v=getComputedStyle(document.documentElement).getPropertyValue(`--${name}-${s}`).trim();
+      const c=document.createElement("div");c.className="chip";
+      if(v){c.style.background=v}else{c.style.background="var(--surface)"}
+      const light=parseInt(s)<=200||s==="0";
+      c.style.color=light?"rgba(0,0,0,.5)":"rgba(255,255,255,.7)";
+      c.textContent=s;row.appendChild(c);
+    });
+  }
+  const spaces=[["1",4],["2",8],["3",12],["4",16],["6",24],["8",32],["12",48],["16",64]];
+  const sg=document.getElementById("space-grid");
+  spaces.forEach(([t,px])=>{const d=document.createElement("div");d.className="sp";
+    d.innerHTML=`<div class="bar" style="height:${px}px;width:${px}px"></div><code>${t}</code><code style="color:var(--faint)">${px}px</code>`;sg.appendChild(d)});
+  const tog=document.getElementById("toggle");
+  tog.addEventListener("click",()=>{
+    const light=document.documentElement.getAttribute("data-theme")==="light";
+    document.documentElement.setAttribute("data-theme",light?"dark":"light");
+    tog.textContent=light?"◐ LIGHT MODE":"◑ DARK MODE";
+  });
+</script>
+</body>
+</html>

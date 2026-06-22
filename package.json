@@ -1,0 +1,16 @@
+{
+  "name": "outrun-design-system",
+  "version": "1.0.0",
+  "description": "OUTRUN — sistema de diseño synthwave / retro 80s. Tokens W3C DTCG, CSS y JS.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/tokens.js",
+  "exports": {
+    "./css": "./dist/tokens.css",
+    "./tokens": "./tokens/tokens.json",
+    ".": "./dist/tokens.js"
+  },
+  "files": ["tokens", "dist", "preview", "README.md", "LICENSE"],
+  "keywords": ["design-system","design-tokens","dtcg","synthwave","retro","80s","neon","outrun"],
+  "scripts": { "preview": "echo \"Abre preview/index.html en el navegador\"" }
+}
